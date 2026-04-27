@@ -1,0 +1,45 @@
+package org.example.javalab7.repository;
+
+import org.example.javalab7.model.Instructor;
+import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class InstructorRepository {
+    private int currentId = 1;
+    private final List<Instructor> instructors = new ArrayList<>();
+
+    public List<Instructor> findAll() {
+        return instructors;
+    }
+
+    public Optional<Instructor> findById(int id) {
+        return instructors.stream()
+                .filter(i -> i.getId().equals(id))
+                .findFirst();
+    }
+
+    public void save(Instructor instructor) {
+        Optional<Instructor> match = findById(instructor.getId());
+        if (match.isEmpty()) {
+            instructor.setId(currentId);
+            instructors.add(instructor);
+            currentId++;
+        } else {
+            int index = instructors.indexOf(match.get());
+            instructors.set(index, instructor);
+        }
+    }
+
+    public Optional<Instructor> deleteById(int id) {
+        Optional<Instructor> match = findById(id);
+        if (match.isPresent()) {
+            instructors.remove(match.get());
+            return match;
+        }
+        return Optional.empty();
+    }
+}
