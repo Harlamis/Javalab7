@@ -23,12 +23,14 @@ public class LessonRepository {
     }
 
     public void save(Lesson lesson) {
-        Optional<Lesson> match = findById(lesson.getId());
-        if (match.isEmpty()) {
+        if (lesson.getId() == null) {
             lesson.setId(currentId);
             lessons.add(lesson);
             currentId++;
-        } else {
+            return;
+        }
+        Optional<Lesson> match = findById(lesson.getId());
+        if (match.isPresent()) {
             int index = lessons.indexOf(match.get());
             lessons.set(index, lesson);
         }

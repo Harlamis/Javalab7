@@ -23,12 +23,14 @@ public class ReviewRepository {
     }
 
     public void save(Review review) {
-        Optional<Review> match = findById(review.getId());
-        if (match.isEmpty()) {
+        if (review.getId() == null) {
             review.setId(currentId);
             reviews.add(review);
             currentId++;
-        } else {
+            return;
+        }
+        Optional<Review> match = findById(review.getId());
+        if (match.isPresent()) {
             int index = reviews.indexOf(match.get());
             reviews.set(index, review);
         }

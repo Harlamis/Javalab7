@@ -23,12 +23,14 @@ public class InstructorRepository {
     }
 
     public void save(Instructor instructor) {
-        Optional<Instructor> match = findById(instructor.getId());
-        if (match.isEmpty()) {
+        if (instructor.getId() == null) {
             instructor.setId(currentId);
             instructors.add(instructor);
             currentId++;
-        } else {
+            return;
+        }
+        Optional<Instructor> match = findById(instructor.getId());
+        if (match.isPresent()) {
             int index = instructors.indexOf(match.get());
             instructors.set(index, instructor);
         }

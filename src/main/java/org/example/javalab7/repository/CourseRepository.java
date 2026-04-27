@@ -25,16 +25,17 @@ public class CourseRepository {
     }
 
     public void save(Course course) {
-        Optional<Course> match = findById(course.getId());
-        if (match.isEmpty()) {
+        if (course.getId() == null) {
             course.setId(currentId);
             courses.add(course);
             currentId++;
             return;
         }
-        Course oldObj = match.get();
-        int index = courses.indexOf(oldObj);
-        courses.set(index, course);
+        Optional<Course> match = findById(course.getId());
+        if (match.isPresent()) {
+            int index = courses.indexOf(match.get());
+            courses.set(index, course);
+        }
     }
 
     public Optional<Course> deleteById(int id) {
